@@ -1,0 +1,1737 @@
+Artificial Intelligence: Concepts, Methods, and Modern AI Systems
+1. Introduction to Artificial Intelligence
+
+Artificial Intelligence, commonly called AI, is the field of computer science concerned with building systems that can perform tasks that normally require some form of human intelligence. These tasks include recognizing patterns, understanding language, making predictions, solving problems, planning actions, learning from experience, and making decisions.
+
+AI is a broad field rather than a single algorithm or technology. Machine learning is one major approach within AI. Deep learning is a subfield of machine learning that uses neural networks with multiple computational layers. Natural language processing focuses on enabling computers to process and generate human language. Computer vision focuses on images and video. Reinforcement learning focuses on learning through interaction with an environment and feedback from actions.
+
+Modern AI systems often combine several of these areas. A conversational assistant, for example, may use natural language processing, deep learning, large language models, retrieval systems, tool calling, and planning mechanisms.
+
+The fundamental idea behind many AI systems is that a computer can transform an input into a useful output according to a learned or explicitly programmed procedure. The input might be an image, a sentence, a numerical table, an audio recording, or an observation from an environment. The output might be a class label, numerical prediction, generated text, recommendation, or action.
+
+AI systems can be divided into several broad categories. Some systems are designed for prediction, some for classification, some for generation, and some for decision-making. A system can also combine these capabilities.
+
+2. Artificial Intelligence and Machine Learning
+
+Traditional software generally follows explicitly written rules. A programmer specifies the logic, and the computer executes those instructions.
+
+Machine learning takes a different approach. Instead of manually writing every rule, a machine learning algorithm learns patterns from examples.
+
+Suppose a programmer wants to create a system that predicts whether an email is spam. A traditional approach might attempt to manually define rules such as:
+
+If an email contains certain words, increase its spam score.
+If an email contains many links, increase its spam score.
+If the sender is unknown, increase its spam score.
+
+A machine learning system can instead be trained using many examples of spam and non-spam emails. The algorithm learns statistical patterns that distinguish the two categories.
+
+Machine learning therefore requires data, an objective or learning criterion, and an optimization or learning procedure.
+
+The data normally contains examples represented using features. In supervised learning, each training example is associated with a target or label.
+
+For example, a house-price dataset might contain features such as:
+
+house area
+number of bedrooms
+number of bathrooms
+neighborhood
+age of the building
+
+The target could be the selling price.
+
+A machine learning model attempts to learn a function that maps the input features to the target.
+
+3. Types of Machine Learning
+
+Machine learning is commonly divided into supervised learning, unsupervised learning, and reinforcement learning.
+
+Supervised Learning
+
+In supervised learning, the training data contains input-output pairs.
+
+For regression, the target is usually a continuous numerical value. House-price prediction is an example of regression.
+
+For classification, the target represents a category. Spam detection, disease classification, and image classification are examples of classification.
+
+A supervised learning algorithm attempts to learn a mapping:
+
+input → target
+
+The learned mapping can then be used to predict targets for previously unseen examples.
+
+Unsupervised Learning
+
+In unsupervised learning, the algorithm receives data without explicit target labels.
+
+Clustering is a common unsupervised learning task. The objective is to discover groups or structures within the data.
+
+K-Means clustering, for example, attempts to divide observations into groups according to their similarity.
+
+Dimensionality reduction is another unsupervised learning task. Principal Component Analysis, or PCA, transforms high-dimensional data into a lower-dimensional representation while attempting to preserve important variation.
+
+Reinforcement Learning
+
+Reinforcement learning involves an agent interacting with an environment.
+
+At each step, the agent observes a state, chooses an action, and receives a reward or penalty.
+
+The agent attempts to learn a strategy, called a policy, that maximizes cumulative reward.
+
+Reinforcement learning is useful for problems involving sequential decisions. Examples include game playing, robotics, resource allocation, and control systems.
+
+4. Training a Machine Learning Model
+
+Training means using data to adjust the parameters of a model so that its predictions improve according to a specified objective.
+
+A model generally has parameters. For a simple linear regression model:
+
+y = wx + b
+
+the parameters are w and b.
+
+The model makes predictions using these parameters. A loss function measures how different the predictions are from the desired targets.
+
+For regression, Mean Squared Error is commonly used:
+
+MSE = (1/n) Σ(y - ŷ)²
+
+The training algorithm attempts to find parameter values that reduce the loss.
+
+Gradient descent is one common optimization technique. It calculates the gradient of the loss with respect to the parameters and updates the parameters in the direction that reduces the loss.
+
+The learning rate controls the size of the update.
+
+A very large learning rate can cause unstable training. A very small learning rate can make training extremely slow.
+
+5. Common Machine Learning Algorithms
+
+Linear regression models relationships between numerical features and continuous targets.
+
+Logistic regression is commonly used for classification. Although it contains the word regression, its output can be interpreted as a probability for a class.
+
+Decision trees recursively divide data according to feature conditions. Each internal node represents a decision, and leaves contain predictions.
+
+Random forests combine many decision trees. Each tree is trained using some form of randomization, and their predictions are aggregated.
+
+Support Vector Machines attempt to find decision boundaries that provide a large margin between classes. The concept of the margin is central to SVMs.
+
+K-Nearest Neighbors predicts an example according to nearby training examples. Similarity or distance is therefore central to KNN.
+
+Naive Bayes uses probability theory and conditional independence assumptions to perform classification.
+
+K-Means clustering assigns observations to clusters based on distances to cluster centers.
+
+DBSCAN identifies dense regions of data and can classify some observations as noise.
+
+PCA transforms features into principal components ordered according to the amount of variance they explain.
+
+6. Feature Engineering
+
+Feature engineering means transforming raw data into representations that are useful for machine learning.
+
+A raw dataset may contain numerical, categorical, textual, temporal, or other forms of information.
+
+Numerical features may require scaling. Standardization transforms a feature so that it has approximately zero mean and unit variance.
+
+Categorical features can be transformed using techniques such as one-hot encoding.
+
+Dates can be transformed into features such as:
+
+year
+month
+day
+day of week
+elapsed time
+
+Text can be transformed into numerical representations using methods such as Bag of Words, TF-IDF, or embeddings.
+
+Feature engineering can significantly affect model performance because machine learning algorithms operate on representations rather than directly understanding the real-world concepts represented by raw data.
+
+7. Neural Networks
+
+A neural network consists of interconnected computational units called neurons.
+
+A basic neuron computes a weighted sum:
+
+z = w₁x₁ + w₂x₂ + ... + b
+
+An activation function is then applied:
+
+a = f(z)
+
+Common activation functions include ReLU, sigmoid, and tanh.
+
+A neural network contains layers of neurons. The first layer receives the input. Intermediate layers are called hidden layers. The final layer produces the output.
+
+During forward propagation, information flows from the input toward the output.
+
+During training, the model calculates a loss. Backpropagation computes gradients of the loss with respect to model parameters.
+
+The optimizer then uses these gradients to update the parameters.
+
+8. Backpropagation
+
+Backpropagation is an algorithm for efficiently computing gradients in neural networks.
+
+The central mathematical idea behind backpropagation is the chain rule.
+
+Suppose:
+
+z = wx + b
+
+and
+
+a = f(z)
+
+and the loss depends on a.
+
+To determine how changing w affects the loss, the chain rule allows the gradient to be decomposed:
+
+dL/dw = dL/da × da/dz × dz/dw
+
+The same principle extends through many layers.
+
+Backpropagation works backward through the computational graph, calculating gradients for the parameters of each layer.
+
+These gradients tell the optimizer how parameters should change to reduce the loss.
+
+9. Deep Learning
+
+Deep learning refers to machine learning methods based on neural networks with multiple layers.
+
+Deep neural networks can learn hierarchical representations.
+
+For example, an image model might learn:
+
+pixels → edges → shapes → objects
+
+A language model might learn increasingly complex representations:
+
+characters → words → phrases → syntax → semantic relationships → broader contextual patterns
+
+Deep learning became particularly powerful because of improvements in computing hardware, large datasets, optimization algorithms, and neural network architectures.
+
+Important deep learning architectures include convolutional neural networks, recurrent neural networks, long short-term memory networks, and transformers.
+
+10. Convolutional Neural Networks
+
+Convolutional Neural Networks, or CNNs, are neural network architectures commonly used for image-related tasks.
+
+A convolution operation applies learnable filters to local regions of an image.
+
+Early layers may detect simple patterns such as edges.
+
+Deeper layers can combine these patterns to detect more complex structures.
+
+CNNs often contain convolutional layers, activation functions, pooling layers, and fully connected layers.
+
+A CNN used for image classification might receive an image and produce probabilities for classes such as cat, dog, car, or airplane.
+
+CNN concepts are not limited to images. Convolution can also be applied to other structured data such as one-dimensional signals.
+
+11. Recurrent Neural Networks
+
+Recurrent Neural Networks, or RNNs, are designed for sequential data.
+
+An RNN maintains a hidden state that carries information from previous time steps.
+
+For a sequence:
+
+x₁, x₂, x₃, ..., xₜ
+
+the hidden states can be represented as:
+
+h₁ = f(x₁, h₀)
+
+h₂ = f(x₂, h₁)
+
+h₃ = f(x₃, h₂)
+
+The current hidden state therefore depends on the current input and previous hidden state.
+
+RNNs can be used for text, speech, time series, and other sequential data.
+
+One limitation of traditional RNNs is difficulty learning long-range dependencies. Long sequences can lead to problems such as vanishing gradients.
+
+LSTM networks were designed to address some of these limitations using gates and a cell state.
+
+12. Natural Language Processing
+
+Natural Language Processing, or NLP, is the field concerned with processing and understanding human language.
+
+NLP tasks include:
+
+text classification
+sentiment analysis
+machine translation
+named entity recognition
+question answering
+text summarization
+information extraction
+text generation
+conversational systems
+
+Computers do not naturally manipulate language in the same way humans do. Text must generally be converted into numerical representations that machine learning algorithms can process.
+
+This has led to a progression of representations including one-hot encoding, Bag of Words, TF-IDF, word embeddings, contextual embeddings, and transformer representations.
+
+13. Tokenization
+
+Tokenization divides text into smaller units called tokens.
+
+For example:
+
+"Artificial intelligence is powerful"
+
+could be tokenized into:
+
+["Artificial", "intelligence", "is", "powerful"]
+
+Modern language models often use subword tokenization rather than simply splitting at spaces.
+
+A word may therefore be represented using multiple tokens.
+
+Tokenization is important because neural language models operate on token IDs rather than raw text.
+
+The tokenizer maintains a vocabulary that maps tokens to numerical IDs.
+
+For example:
+
+AI → 1523
+
+model → 847
+
+learning → 2911
+
+The exact token IDs depend on the tokenizer and vocabulary.
+
+14. One-Hot Encoding
+
+One-hot encoding represents a categorical item using a vector containing mostly zeros and a single one.
+
+Suppose the vocabulary contains:
+
+["cat", "dog", "bird"]
+
+The word "dog" might be represented as:
+
+[0, 1, 0]
+
+One-hot vectors are simple but inefficient for large vocabularies.
+
+They also do not naturally represent semantic similarity.
+
+For example, "cat" and "dog" are semantically related, but their one-hot representations are equally distant from many unrelated words.
+
+This motivates the use of embeddings.
+
+15. Word Embeddings
+
+An embedding maps an item such as a word or token to a dense numerical vector.
+
+For example:
+
+cat → [0.21, -0.42, 0.18, 0.77, ...]
+
+dog → [0.19, -0.39, 0.21, 0.74, ...]
+
+car → [-0.72, 0.11, 0.52, -0.31, ...]
+
+The numerical values themselves usually do not have simple human-readable meanings.
+
+Instead, the geometry of the embedding space captures useful relationships.
+
+Words or concepts with related meanings may have vectors that are closer together.
+
+This makes embeddings extremely important for modern AI systems.
+
+Embeddings are not limited to words. Entire sentences, paragraphs, documents, images, audio clips, and other objects can also be represented using embeddings.
+
+16. Semantic Similarity
+
+Semantic similarity measures how closely two pieces of information are related in meaning.
+
+Consider the sentences:
+
+"The dog is running in the park."
+
+"A puppy is playing outside."
+
+Although these sentences do not contain exactly the same words, they may have related meanings.
+
+A good semantic embedding system attempts to place semantically related text near each other in vector space.
+
+This allows a computer to search by meaning rather than relying exclusively on exact keyword matches.
+
+Semantic similarity is one of the most important concepts behind modern vector search systems.
+
+17. Cosine Similarity
+
+Cosine similarity is a common method for comparing vectors.
+
+For vectors A and B:
+
+cosine_similarity(A, B) = (A · B) / (||A|| ||B||)
+
+The numerator is the dot product of the vectors.
+
+The denominator normalizes the vectors according to their magnitudes.
+
+Cosine similarity primarily measures the angle between vectors.
+
+If two vectors point in similar directions, their cosine similarity is high.
+
+If they point in very different directions, the similarity is lower.
+
+Cosine similarity is widely used in semantic search, recommendation systems, document retrieval, and information retrieval.
+
+18. Vector Similarity Search
+
+Vector similarity search retrieves vectors that are most similar to a query vector.
+
+Suppose a collection contains embeddings for thousands of documents.
+
+A user asks:
+
+"What is backpropagation?"
+
+The query is converted into an embedding:
+
+query → vector
+
+Each document has also been converted into an embedding:
+
+document 1 → vector
+
+document 2 → vector
+
+document 3 → vector
+
+The system compares the query vector with document vectors.
+
+Documents with high similarity are returned.
+
+The retrieved documents can then be passed to another component, such as a language model.
+
+This is the fundamental retrieval operation behind many semantic search and RAG systems.
+
+19. Exact Search and Approximate Search
+
+A simple vector search approach compares the query vector with every vector in the database.
+
+This is called brute-force or exact nearest-neighbor search.
+
+If there are millions of vectors, comparing the query with every vector can become computationally expensive.
+
+Approximate Nearest Neighbor, or ANN, algorithms attempt to find very similar vectors without necessarily comparing the query against every stored vector.
+
+Various indexing methods can accelerate vector retrieval.
+
+Examples include graph-based indexes, inverted structures, and quantization-based methods.
+
+The trade-off is that approximate search may sacrifice a small amount of retrieval accuracy in exchange for significantly faster search.
+
+20. Vector Databases
+
+A vector database is designed to store and retrieve vector representations efficiently.
+
+A vector database may store information such as:
+
+vector embeddings
+document identifiers
+text chunks
+metadata
+timestamps
+categories
+
+A typical retrieval process is:
+
+Convert a document into chunks.
+Generate an embedding for each chunk.
+Store the embeddings.
+Store associated text and metadata.
+Convert a user query into an embedding.
+Search for similar vectors.
+Retrieve the associated text.
+Give the retrieved text to a language model.
+
+Vector databases can support filtering in addition to vector similarity.
+
+For example, a query might request documents similar to "machine learning optimization" while restricting results to documents from a particular year.
+
+21. Retrieval-Augmented Generation
+
+Retrieval-Augmented Generation, commonly called RAG, combines information retrieval with language generation.
+
+A basic RAG system contains two major stages:
+
+retrieval → generation
+
+The retrieval stage searches an external knowledge source.
+
+The generation stage gives the retrieved information to a language model so that the model can generate an answer.
+
+A typical RAG pipeline is:
+
+User question
+
+↓
+
+Query embedding
+
+↓
+
+Vector similarity search
+
+↓
+
+Relevant document chunks
+
+↓
+
+Prompt containing retrieved context
+
+↓
+
+Language model
+
+↓
+
+Generated answer
+
+RAG is useful because a language model does not need to contain every piece of domain-specific information directly inside its parameters.
+
+Instead, relevant information can be retrieved at query time.
+
+22. Why RAG Is Useful
+
+Large language models learn from training data, but organizations often need systems that answer questions using private or frequently changing information.
+
+Examples include:
+
+company documentation
+product manuals
+internal policies
+research papers
+customer support documents
+technical documentation
+legal documents
+financial reports
+
+Fine-tuning is not always the appropriate solution for storing this type of knowledge.
+
+RAG allows the system to retrieve relevant documents dynamically.
+
+For example, suppose a company has thousands of internal documents.
+
+An employee asks:
+
+"What is our procedure for requesting a software license?"
+
+A RAG system can retrieve the relevant internal policy and provide it as context to the language model.
+
+The language model then generates an answer based on the retrieved material.
+
+23. Document Chunking
+
+Large documents are normally divided into smaller chunks before embedding.
+
+Embedding an entire large document as a single vector can make retrieval less precise.
+
+Suppose a 100-page document contains information about:
+
+machine learning
+databases
+cybersecurity
+networking
+cloud computing
+
+A query about machine learning might retrieve the entire document even though only two pages are relevant.
+
+Chunking allows the retrieval system to identify more specific passages.
+
+A document can be divided by:
+
+fixed character count
+token count
+sentences
+paragraphs
+sections
+headings
+semantic boundaries
+
+Chunk size is an important RAG design decision.
+
+Very small chunks may lack sufficient context.
+
+Very large chunks may contain too much unrelated information.
+
+24. Chunk Overlap
+
+Chunk overlap means allowing adjacent chunks to share some text.
+
+For example, suppose a document is divided into chunks of 500 tokens with 100-token overlap.
+
+Chunk 1 might contain tokens 1–500.
+
+Chunk 2 might contain tokens 401–900.
+
+Chunk 3 might contain tokens 801–1300.
+
+The overlap helps preserve context when an important concept crosses a chunk boundary.
+
+However, excessive overlap increases the number of embeddings and may produce redundant retrieval results.
+
+25. Embedding Models
+
+An embedding model converts input information into a numerical vector.
+
+For text:
+
+text → embedding model → vector
+
+The embedding vector can contain hundreds or thousands of numerical dimensions.
+
+Different embedding models can produce different vector spaces.
+
+Therefore, vectors generated by incompatible embedding models generally should not be mixed casually within the same vector index.
+
+The same embedding model, or a compatible model, should normally be used for queries and stored documents.
+
+Embedding quality has a major impact on semantic retrieval quality.
+
+26. Dense Retrieval
+
+Dense retrieval represents documents and queries using dense vectors.
+
+A dense vector contains numerical values across many dimensions.
+
+The retrieval system compares the query embedding with document embeddings.
+
+Dense retrieval can capture semantic relationships that keyword matching may miss.
+
+For example, a query containing "vehicle" may retrieve a document discussing "automobiles" even if the exact word "vehicle" does not appear.
+
+This ability comes from the learned semantic structure of the embedding space.
+
+27. Sparse Retrieval
+
+Sparse retrieval represents documents using sparse features.
+
+Traditional keyword-based retrieval systems often rely on term statistics.
+
+TF-IDF is a classic example.
+
+Another important approach is BM25, which ranks documents according to term frequency, document frequency, and document length.
+
+Sparse retrieval can be highly effective when exact terminology matters.
+
+Dense and sparse retrieval are therefore complementary.
+
+28. Hybrid Search
+
+Hybrid search combines multiple retrieval strategies.
+
+For example:
+
+dense semantic search + keyword search
+
+A system can retrieve documents using embeddings and also retrieve documents using keyword-based ranking.
+
+The results can then be combined.
+
+Hybrid retrieval can be useful because semantic retrieval is good at meaning while keyword retrieval is useful for exact terms, identifiers, product codes, names, and technical expressions.
+
+A sophisticated RAG system may use both.
+
+29. Large Language Models
+
+A Large Language Model, or LLM, is a neural network trained on large quantities of text to model language.
+
+Modern LLMs are commonly based on transformer architectures.
+
+At a high level, a language model receives a sequence of tokens and predicts token probabilities.
+
+For example:
+
+"The capital of France is"
+
+The model may assign high probability to:
+
+"Paris"
+
+The model does not simply memorize a dictionary of answers. During training, it learns statistical patterns and representations from large datasets.
+
+Large language models can perform tasks such as:
+
+text generation
+summarization
+translation
+question answering
+coding
+classification
+reasoning-like transformations
+information extraction
+30. Transformers
+
+The Transformer architecture became a major foundation for modern language models.
+
+Transformers rely heavily on attention mechanisms.
+
+Unlike traditional recurrent networks, transformers can process relationships between tokens using attention.
+
+For example, in the sentence:
+
+"The animal did not cross the road because it was tired."
+
+The model needs to determine what "it" refers to.
+
+Attention allows the representation of one token to incorporate information from other relevant tokens.
+
+Transformers are composed of repeated layers containing components such as attention mechanisms and feed-forward neural networks.
+
+31. Attention
+
+Attention allows a model to determine which pieces of information are relevant to a particular token or representation.
+
+Suppose a sequence contains several words.
+
+For a particular token, the model can calculate scores representing how strongly it should attend to other tokens.
+
+These scores are converted into weights.
+
+The weighted information is then combined to produce a context-aware representation.
+
+Attention therefore provides a mechanism for dynamically selecting and combining information.
+
+32. Query, Key, and Value
+
+Modern attention mechanisms commonly use three learned transformations called Query, Key, and Value.
+
+For an input representation X:
+
+Q = XWQ
+
+K = XWK
+
+V = XWV
+
+The query represents what the current position is looking for.
+
+The key represents information used for matching.
+
+The value contains the information that will ultimately be aggregated.
+
+Attention scores are commonly calculated using:
+
+scores = QKᵀ
+
+These scores are usually scaled by the square root of the key dimension.
+
+The scaled scores are passed through softmax to produce attention weights.
+
+The output is then calculated as:
+
+Attention(Q,K,V) = softmax(QKᵀ / √dₖ)V
+
+This mechanism is one of the central mathematical components of transformer architectures.
+
+33. Self-Attention
+
+Self-attention occurs when queries, keys, and values originate from the same sequence.
+
+For example, a sentence can attend to itself.
+
+Every token can potentially use information from other tokens.
+
+This allows the representation of a word to depend on its surrounding context.
+
+Self-attention is fundamental to transformer encoder architectures and is also used inside decoder architectures.
+
+34. Cross-Attention
+
+Cross-attention occurs when queries come from one sequence while keys and values come from another sequence.
+
+For example, in an encoder-decoder architecture:
+
+decoder states → queries
+
+encoder states → keys and values
+
+The decoder can therefore use information from the encoded source sequence.
+
+Cross-attention is particularly important in sequence-to-sequence models and multimodal architectures.
+
+35. Causal Attention
+
+In autoregressive language generation, a token should not normally use information from future tokens that have not yet been generated.
+
+Causal attention uses a mask to prevent attention to future positions.
+
+For example, with four tokens:
+
+Token 1 can attend to token 1.
+
+Token 2 can attend to tokens 1 and 2.
+
+Token 3 can attend to tokens 1, 2, and 3.
+
+Token 4 can attend to tokens 1, 2, 3, and 4.
+
+This creates a triangular attention pattern.
+
+Causal masking is important for autoregressive language generation.
+
+36. Positional Information
+
+Attention itself does not inherently provide a natural notion of sequence order.
+
+The model therefore needs some way to represent positional information.
+
+Transformers can use positional encodings or positional embedding mechanisms.
+
+These allow the model to distinguish between:
+
+"The dog chased the cat"
+
+and:
+
+"The cat chased the dog"
+
+Even though both sentences contain the same words, the order changes their meaning.
+
+Positional information allows transformer models to represent token order.
+
+37. Transformer Encoder
+
+A transformer encoder processes an input sequence and produces contextual representations.
+
+An encoder typically contains repeated layers.
+
+Each layer can include:
+
+self-attention
+feed-forward network
+normalization
+residual connections
+
+The encoder representation of a token can incorporate information from other tokens in the input.
+
+Encoder-based architectures are commonly used for tasks such as classification and representation learning.
+
+38. Transformer Decoder
+
+A transformer decoder generates or processes output sequences.
+
+Decoder architectures often contain causal self-attention so that future output tokens are hidden.
+
+In encoder-decoder transformers, decoder layers can also contain cross-attention.
+
+The decoder therefore combines information from previously generated tokens with information from the encoded input.
+
+Autoregressive generation typically works one token at a time.
+
+39. Language Generation
+
+During generation, a language model predicts a probability distribution over possible next tokens.
+
+Suppose the current context is:
+
+"Machine learning is"
+
+The model produces probabilities for possible next tokens.
+
+A token is selected according to a decoding strategy.
+
+Common strategies include:
+
+greedy decoding
+temperature sampling
+top-k sampling
+top-p sampling
+
+Greedy decoding selects the highest-probability token.
+
+Sampling introduces controlled randomness.
+
+Temperature modifies the sharpness of the probability distribution.
+
+40. Fine-Tuning
+
+Fine-tuning involves continuing the training of a pretrained model on a more specific dataset.
+
+A general language model might be fine-tuned for:
+
+classification
+instruction following
+domain-specific language
+specialized generation
+particular formatting requirements
+
+Fine-tuning changes model parameters.
+
+RAG differs because RAG normally leaves the language model parameters unchanged and supplies external information through the context.
+
+The two approaches can also be combined.
+
+41. RAG Versus Fine-Tuning
+
+RAG and fine-tuning solve different problems.
+
+RAG is particularly useful when the system needs access to external or changing information.
+
+Fine-tuning is useful when the desired change concerns model behavior, style, task specialization, or learned patterns.
+
+For example, if a company changes its internal employee policy every month, storing the latest policy in a retrievable knowledge base can be more convenient than repeatedly modifying the model parameters.
+
+If a company wants a model to consistently produce responses in a particular structured format, fine-tuning may be considered.
+
+The choice depends on the actual requirement.
+
+42. RAG Pipeline
+
+A complete RAG system can be divided into an indexing pipeline and a query pipeline.
+
+Indexing Pipeline
+
+Documents
+
+↓
+
+Document loading
+
+↓
+
+Text cleaning
+
+↓
+
+Chunking
+
+↓
+
+Embedding generation
+
+↓
+
+Vector database
+
+The indexing pipeline is normally executed before users ask questions.
+
+Query Pipeline
+
+User question
+
+↓
+
+Query embedding
+
+↓
+
+Vector search
+
+↓
+
+Top-k retrieved chunks
+
+↓
+
+Optional reranking
+
+↓
+
+Prompt construction
+
+↓
+
+Language model
+
+↓
+
+Answer
+
+The separation between indexing and querying is important for understanding RAG architecture.
+
+43. Top-K Retrieval
+
+A vector search system often returns the top K most similar documents.
+
+If K = 3, the system returns the three highest-ranked chunks.
+
+For example:
+
+Query: "How does gradient descent update parameters?"
+
+Retrieved chunks:
+
+Gradient descent
+Backpropagation
+Optimization algorithms
+
+The value of K affects the amount of context supplied to the language model.
+
+A very small K can miss useful information.
+
+A very large K can introduce irrelevant information and increase prompt length.
+
+44. Similarity Scores
+
+A similarity search usually returns both retrieved items and similarity scores.
+
+For example:
+
+Document A → 0.91
+
+Document B → 0.87
+
+Document C → 0.81
+
+The exact meaning and scale of the score depend on the similarity function and implementation.
+
+A higher score generally means the vectors are considered more similar under that metric.
+
+Similarity scores can also be used to define thresholds.
+
+A system may choose not to retrieve or use a result if its similarity is below a specified threshold.
+
+However, the appropriate threshold depends on the embedding model, dataset, query distribution, and retrieval system.
+
+45. Reranking
+
+Initial vector retrieval may return several candidate documents.
+
+A reranker can then examine the query and candidates more carefully and reorder them.
+
+The initial vector search is optimized for fast retrieval.
+
+A reranker can use a more computationally expensive model to determine which candidates are most relevant.
+
+A common architecture is:
+
+large corpus
+
+↓
+
+vector retrieval
+
+↓
+
+top 20 candidates
+
+↓
+
+reranker
+
+↓
+
+top 5 documents
+
+↓
+
+LLM
+
+Reranking can improve retrieval quality when the initial embedding similarity is not sufficient.
+
+46. Metadata Filtering
+
+Vector search can be combined with metadata filtering.
+
+Suppose a database contains documents from different departments.
+
+Each vector might contain metadata such as:
+
+department = engineering
+
+year = 2026
+
+document_type = policy
+
+A user query could search for:
+
+"engineering deployment policy"
+
+while restricting results to:
+
+department = engineering
+
+This combines semantic similarity with structured filtering.
+
+Metadata can therefore provide an additional control mechanism for retrieval.
+
+47. Retrieval Quality
+
+A RAG system depends heavily on retrieval quality.
+
+If the correct information is not retrieved, the language model may not have access to the information required to answer correctly.
+
+Retrieval quality can be evaluated using metrics such as:
+
+precision
+recall
+hit rate
+Mean Reciprocal Rank
+normalized Discounted Cumulative Gain
+
+Evaluation should consider whether the relevant chunk appears among the retrieved results.
+
+Generation quality is a separate concern.
+
+A system can retrieve the correct document but still generate an incorrect answer.
+
+48. Hallucination
+
+A hallucination occurs when a model generates information that is unsupported, incorrect, or fabricated.
+
+RAG can reduce some forms of hallucination by providing relevant source information.
+
+However, RAG does not guarantee that hallucinations disappear.
+
+The model can still misunderstand retrieved information or generate unsupported claims.
+
+A robust RAG system therefore needs good retrieval, appropriate prompt design, source attribution where appropriate, and evaluation.
+
+49. Grounded Generation
+
+Grounded generation means generating an answer based on provided evidence.
+
+In a RAG system, retrieved document chunks act as evidence.
+
+A prompt might instruct the language model to answer using only the supplied context.
+
+For example:
+
+Context:
+"Gradient descent updates model parameters using the gradient of the loss."
+
+Question:
+"What does gradient descent use to update parameters?"
+
+The model can produce an answer directly supported by the retrieved context.
+
+Grounding is an important goal when building knowledge-based AI systems.
+
+50. AI Agents
+
+An AI agent is a system that can use a model to determine actions and interact with tools or an environment.
+
+A basic language model generates text.
+
+An agent can go beyond text generation by performing actions such as:
+
+searching documents
+calling APIs
+querying databases
+executing code
+interacting with applications
+retrieving information
+performing multi-step tasks
+
+An agent may receive a goal, reason about the required steps, select tools, observe tool results, and continue until the task is completed.
+
+51. Tools in AI Agents
+
+Tools extend what an AI system can do.
+
+A tool might be:
+
+calculator
+web search
+database query
+Python interpreter
+weather API
+company knowledge base
+email service
+calendar system
+
+The model determines when a tool is useful and generates the appropriate tool request.
+
+The tool executes the request and returns a result.
+
+The model can then use the result to determine the next step.
+
+This creates an interaction loop:
+
+observe → decide → act → observe → decide → act
+
+52. Agentic RAG
+
+Agentic RAG combines retrieval with agent-like decision making.
+
+Instead of always performing exactly one vector search, an agent may decide:
+
+What information is needed?
+Which knowledge source should be searched?
+What query should be used?
+Whether another search is necessary.
+Whether the retrieved information is sufficient.
+How the final answer should be constructed.
+
+For complex questions, an agent may perform multiple retrieval operations.
+
+For example, a question about a company's product and pricing could require searching both product documentation and pricing documentation.
+
+The agent can coordinate these retrieval steps.
+
+53. Memory in AI Systems
+
+AI systems can use different forms of memory.
+
+Conversation memory stores information relevant to an ongoing interaction.
+
+External knowledge bases store documents and facts.
+
+Vector databases can be used to retrieve semantically related memories or documents.
+
+The distinction between model parameters and external memory is important.
+
+Knowledge encoded into model parameters is learned during training or fine-tuning.
+
+External memory can be updated independently.
+
+This makes external retrieval systems useful for applications where information changes frequently.
+
+54. Multimodal AI
+
+Modern AI systems can process multiple types of data.
+
+A multimodal model may work with:
+
+text
+images
+audio
+video
+documents
+
+For example, an AI assistant could receive an image of a chart and a textual question about that chart.
+
+Multimodal systems can convert different forms of information into internal representations and combine them.
+
+Multimodal retrieval can also be used in RAG systems.
+
+A document knowledge base might contain text, tables, diagrams, and images.
+
+55. AI and Data
+
+Data quality is one of the most important factors in machine learning.
+
+Poor-quality data can contain:
+
+missing values
+incorrect labels
+duplicate records
+inconsistent formats
+outliers
+biased samples
+measurement errors
+
+A sophisticated model cannot automatically solve every data-quality problem.
+
+Data preprocessing, validation, feature engineering, and evaluation remain important parts of an AI system.
+
+56. Model Evaluation
+
+Evaluation measures how well an AI system performs on its intended task.
+
+For classification, common metrics include:
+
+accuracy
+
+precision
+
+recall
+
+F1 score
+
+For regression, common metrics include:
+
+MAE
+
+MSE
+
+RMSE
+
+R²
+
+For retrieval systems, metrics can include:
+
+precision@k
+
+recall@k
+
+MRR
+
+NDCG
+
+For generative AI systems, evaluation can be more complicated because there may be multiple acceptable answers.
+
+Human evaluation, automated evaluation, factuality checks, and task-specific metrics can all be useful.
+
+57. AI System Architecture
+
+A modern AI application can contain many components.
+
+A simplified architecture might look like:
+
+User Interface
+
+↓
+
+Application Backend
+
+↓
+
+Query Processing
+
+↓
+
+Retriever
+
+↓
+
+Vector Database
+
+↓
+
+Relevant Documents
+
+↓
+
+Prompt Construction
+
+↓
+
+Large Language Model
+
+↓
+
+Response
+
+Additional components may include:
+
+authentication
+logging
+caching
+monitoring
+evaluation
+reranking
+tool calling
+databases
+APIs
+
+The language model is therefore only one component of many production AI systems.
+
+58. Local AI Models
+
+AI models do not always need to run through a cloud API.
+
+Some language models can be executed locally on a user's computer.
+
+A local model can be useful for:
+
+experimentation
+privacy-sensitive applications
+learning
+offline applications
+reducing API costs
+
+Local inference depends on available hardware resources such as RAM, GPU memory, CPU performance, and model size.
+
+Smaller quantized models can often run on consumer hardware.
+
+Tools such as Ollama can simplify the process of downloading and running compatible local language models.
+
+59. APIs and AI Applications
+
+AI applications commonly communicate with models through APIs.
+
+A typical application sends:
+
+model identifier
+input messages
+configuration parameters
+
+and receives:
+
+generated text
+metadata
+usage information
+sometimes structured tool calls
+
+Using APIs allows an application to separate its application logic from the underlying model implementation.
+
+A local model can also expose an HTTP API, allowing Python or another programming language to communicate with it.
+
+60. Python and AI
+
+Python is widely used in AI development.
+
+Common libraries include:
+
+NumPy for numerical computation.
+
+Pandas for tabular data manipulation.
+
+Matplotlib for visualization.
+
+scikit-learn for classical machine learning.
+
+PyTorch for deep learning.
+
+Transformers libraries for pretrained transformer models.
+
+Vector database clients for semantic retrieval.
+
+Frameworks such as LangChain can provide abstractions for building applications that combine language models, retrieval systems, tools, and other components.
+
+However, understanding the underlying concepts is important because frameworks are abstractions over these fundamental operations.
+
+61. LangChain
+
+LangChain is a framework ecosystem for developing applications involving language models and related components.
+
+A LangChain-style application may connect:
+
+documents → loaders → splitters → embeddings → vector store → retriever → prompt → model
+
+It can also connect language models with tools and agents.
+
+Frameworks can simplify development by providing reusable abstractions.
+
+However, learning the underlying pipeline first is valuable.
+
+A developer should understand what an embedding model does, what a vector store does, how similarity search works, and what information is sent to the language model before relying entirely on framework abstractions.
+
+62. End-to-End RAG Example
+
+Imagine a company has 10,000 technical documents.
+
+The first stage is indexing.
+
+Each document is loaded and divided into chunks.
+
+Each chunk is passed through an embedding model.
+
+The resulting vector is stored in a vector database along with the original chunk and metadata.
+
+Later, an employee asks:
+
+"How do I configure authentication for the production API?"
+
+The question is converted into an embedding.
+
+The vector database searches for similar document vectors.
+
+Suppose the top results contain documentation about authentication configuration.
+
+Those chunks are retrieved.
+
+The application creates a prompt containing:
+
+system instructions
+retrieved context
+user question
+
+The language model receives this prompt and generates the answer.
+
+The answer can optionally include references to the retrieved documents.
+
+This is a basic retrieval-augmented generation system.
+
+63. Semantic Search Example
+
+Consider these three documents.
+
+Document A:
+
+"Gradient descent is an optimization algorithm used to minimize a loss function."
+
+Document B:
+
+"Transformers use attention mechanisms to process relationships between tokens."
+
+Document C:
+
+"Vector databases store numerical representations for efficient similarity search."
+
+Now consider the query:
+
+"How does an optimization algorithm reduce model error?"
+
+A keyword search might not find Document A if the exact words differ.
+
+A semantic embedding system may recognize that:
+
+optimization algorithm
+
+and
+
+gradient descent
+
+are conceptually related.
+
+The query vector and Document A vector may therefore have high similarity.
+
+This demonstrates why semantic retrieval can be useful.
+
+64. Why Embeddings Matter in RAG
+
+RAG relies on retrieval.
+
+Retrieval relies on comparing the query against stored information.
+
+When retrieval is based on semantic embeddings, the embedding model determines how meaning is represented geometrically.
+
+If the embedding model represents two related concepts as nearby vectors, similarity search can retrieve them.
+
+If important concepts are represented poorly, retrieval quality may suffer.
+
+Therefore, embedding models are a fundamental part of RAG architecture rather than an incidental implementation detail.
+
+65. The Complete Mental Model
+
+A useful way to understand modern AI applications is to separate the system into layers.
+
+Layer 1: Data
+
+Raw text, images, audio, tables, and documents.
+
+Layer 2: Representation
+
+Tokens, numerical features, embeddings, and learned representations.
+
+Layer 3: Retrieval
+
+Search, vector similarity, keyword matching, filtering, and reranking.
+
+Layer 4: Model
+
+Machine learning model, neural network, transformer, or language model.
+
+Layer 5: Application
+
+RAG pipeline, chatbot, recommendation system, AI assistant, or agent.
+
+Layer 6: Tools and Environment
+
+Databases, APIs, software systems, web search, code execution, and external services.
+
+Understanding these layers helps developers reason about where a problem originates.
+
+66. A Practical RAG Experiment
+
+A beginner can build a small RAG experiment without immediately using a large framework.
+
+The experiment can contain:
+
+A collection of AI documents.
+A chunking function.
+A local embedding model.
+A list or vector database containing embeddings.
+A cosine similarity function.
+A query.
+Top-k retrieval.
+A language model that receives the retrieved chunks.
+
+For example:
+
+documents = [document1, document2, document3, ...]
+
+chunks = chunk_documents(documents)
+
+embeddings = embedding_model(chunks)
+
+query_embedding = embedding_model(query)
+
+similarities = cosine_similarity(query_embedding, embeddings)
+
+top_indices = argsort(similarities)[-k:]
+
+retrieved_chunks = [chunks[i] for i in top_indices]
+
+The retrieved chunks can then be inserted into a prompt.
+
+This simple implementation reveals what a RAG framework is doing internally.
+
+67. Important RAG Failure Modes
+
+A RAG system can fail at different stages.
+
+The document may not be loaded correctly.
+
+The chunking strategy may split important information incorrectly.
+
+The embedding model may not represent the query and document relationship well.
+
+The vector search may retrieve irrelevant chunks.
+
+The top-k value may be inappropriate.
+
+The reranker may incorrectly rank documents.
+
+The prompt may not clearly communicate the retrieved context.
+
+The language model may misunderstand or ignore the context.
+
+The final answer may therefore be incorrect even though every individual component appears to function.
+
+Debugging RAG requires examining each stage independently.
+
+68. Debugging Retrieval
+
+When a RAG answer is wrong, one useful debugging strategy is to inspect retrieval before inspecting generation.
+
+Ask:
+
+Did the correct document exist?
+
+Was it correctly chunked?
+
+Was the relevant chunk embedded?
+
+Did the query embedding represent the question correctly?
+
+Was the relevant chunk returned by similarity search?
+
+What was its similarity score?
+
+What other chunks were ranked above it?
+
+Was the retrieved chunk actually passed to the language model?
+
+Only after these questions are answered should generation be considered the primary problem.
+
+This makes RAG debugging more systematic.
+
+69. AI Development Workflow
+
+A practical AI development workflow can be:
+
+Problem definition
+
+↓
+
+Data collection
+
+↓
+
+Data exploration
+
+↓
+
+Baseline implementation
+
+↓
+
+Model selection
+
+↓
+
+Training or integration
+
+↓
+
+Evaluation
+
+↓
+
+Error analysis
+
+↓
+
+Improvement
+
+↓
+
+Deployment
+
+↓
+
+Monitoring
+
+The same general philosophy applies to RAG.
+
+For RAG:
+
+documents
+
+↓
+
+chunking
+
+↓
+
+embedding
+
+↓
+
+retrieval
+
+↓
+
+retrieval evaluation
+
+↓
+
+generation
+
+↓
+
+answer evaluation
+
+↓
+
+deployment
+
+↓
+
+monitoring
+
+70. Conclusion
+
+Artificial Intelligence contains many interconnected concepts.
+
+Machine learning provides algorithms that learn patterns from data.
+
+Deep learning uses neural networks to learn complex representations.
+
+Natural language processing enables machines to process language.
+
+Embeddings transform information into numerical representations where semantic relationships can be represented geometrically.
+
+Vector similarity search retrieves information by comparing these representations.
+
+Large language models generate and transform language using learned neural representations.
+
+Transformers provide a powerful architecture based heavily on attention.
+
+Retrieval-Augmented Generation combines retrieval with language generation.
+
+AI agents extend language models by allowing them to use tools and perform multi-step actions.
+
+A modern AI application can therefore be understood as a combination of data, representations, retrieval, models, and application logic.
+
+For RAG specifically, one of the most important chains to understand is:
+
+document
+
+→ chunk
+
+→ embedding
+
+→ vector
+
+→ vector database
+
+→ query embedding
+
+→ similarity search
+
+→ retrieved chunks
+
+→ prompt
+
+→ language model
+
+→ answer
+
+Understanding this chain makes it much easier to understand frameworks, vector databases, embedding models, retrieval algorithms, and agentic RAG systems.

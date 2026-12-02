@@ -1,0 +1,9 @@
+requests
+numpy
+langchain
+langchain-core
+langchain-ollama
+langchain-community
+langchain_text_splitters
+faiss-cpu
+pypdf
